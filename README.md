@@ -1,25 +1,26 @@
-# Donation platform
-Donation platform based on Sol. One wallet create donate campaign with deadline, other can donate sols into it until deadline. If campaign wasn't raised - donars could refund ther donations. Author of campaign only can claim it once, after deadline.
+# Donation Platform
+
+An all-or-nothing crowdfunding program on Solana. Anyone can create a campaign with a goal and a deadline, and others can donate SOL until the deadline. If the goal is reached, the author claims the funds. If not, donors can get their money back.
 
 ## Stack
-Rust, anchor, LiteSVM
+Rust, Anchor, LiteSVM
 
 ## Instructions
-| instruction | who can call | purpose |
-| --- | --- | --- |
-| start | anyone | start donate compaign |
-| donation | anyone | send sols into campaign |
-| refund | sender | refund sols from campaign |
-| claim | author | take sols from compaign |
+| Instruction | Who can call | When | Purpose |
+| --- | --- | --- | --- |
+| `start` | anyone | any time | creates a campaign |
+| `donate` | anyone | before the deadline | sends SOL to a campaign |
+| `claim` | author | after the deadline, goal reached, once | sends the funds to the author |
+| `refund` | donor | after the deadline, goal not reached | returns the donor's SOL |
 
 ## Accounts
-| account | seed | fields |
+| Account | Seeds | Fields |
 | --- | --- | --- |
-| Campaign | [b"donation-app", campaign.author, campaign.id] | id, goal, raised, deadline, author, claimed, bump |
-| Donation | [b"donation", campaign.key, sender.key] | sender, campaign, amount, bump |
+| `Campaign` | `["donation-app", author, campaign_id]` | `author`, `campaign_id`, `goal`, `raised`, `deadline`, `claimed`, `bump` |
+| `Donation` | `["donation", campaign, sender]` | `sender`, `campaign`, `amount`, `bump` |
 
-## Launch
-``` bash
+## Build and test
+```bash
 anchor build
 anchor test
 ```
